@@ -5,6 +5,9 @@ print("|  .: Sistema de Notas Escolares :. |")
 print("-" * 37)
 
 alunos = []
+alunos.append("THOR")
+alunos.append("HULK")
+alunos.append("WOLVERINE")
 
 # Funções
 def cadastrar():
@@ -12,9 +15,38 @@ def cadastrar():
     alunos.append(aluno.upper()) #append add no vetor alunos e upper() força que todas as letras fiquem maiúsculas
 
 def listar():
-    for i in range(len(alunos)):
-        print(f"{i+1}º - {alunos[i]}")
+    if len(alunos) == 0: #Se a lista estiver vazia, mostrar a mensagem
+        print("Nenhum aluno cadastrado!")
+        return
+    else:
+        for i in range(len(alunos)):
+            print(f"{i+1}º - {alunos[i]}")
 
+def ordenar():
+    if len(alunos) == 0: #Se a lista estiver vazia, mostrar a mensagem
+        print("Nenhum aluno cadastrado!")
+        return
+    else:
+        alunosOrder = alunos.copy()
+        alunosOrder.sort() #ordena valores do vetor
+        for i in range(len(alunosOrder)):
+            print(f"{i+1}º - {alunosOrder[i]}")
+
+def deletar():
+    if len(alunos) == 0: #Se a lista estiver vazia, mostrar a mensagem
+        print("Nenhum aluno cadastrado!")
+        return
+    else:
+        listar() #chama/invoca o método listar()
+        indice = int(input("Digite o núm. do aluno: "))
+        print(f"Sua escolha foi {alunos[indice-1]}")
+        confirma = int(input("Deseja realmente deletar o aluno? \n1-sim\n2-não\nDigite a opção: "))
+        if confirma == 1:
+            alunos.remove(alunos[indice-1])
+        else:
+            print("Exclusão cancelada!")
+
+             
 def editar():
     if len(alunos) == 0: #Se a lista estiver vazia, mostrar a mensagem
         print("Nenhum aluno cadastrado!")
@@ -56,9 +88,16 @@ while (True): #Faz primeiro e testa depois
             editar()
         case 3:
             print("Deletar Cadastro")
+            deletar()
         case 4:
             print("Listar Cadastro")
-            listar()
+            opLista = int(input("1 para listar\n2 para listar ordenar crescente\nDigite aqui: "))
+            if opLista == 1:
+                listar()
+            elif opLista == 2:
+                ordenar()
+            else:
+                print("Opção inválida!")
 
     if op_menu != 9: #teste de repetição do while
         continue
